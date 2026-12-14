@@ -53,8 +53,9 @@ function setTheme(theme, persist) {
     themeBtn.setAttribute("icon", isDark ? icons.sun : icons.moon);
     themeBtn.setAttribute("aria-label", isDark ? "Ganti tema terang" : "Ganti tema gelap");
   }
-  const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-  if (meta) meta.setAttribute("content", isDark ? "#1A110F" : "#FFF8F6");
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute("content", isDark ? "#1A110F" : "#FFF8F6");
+  });
   if (persist) {
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage disabled */ }
   }
@@ -285,7 +286,7 @@ document.querySelectorAll(".reveal").forEach((el) => {
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
-/* ---------------- Splash screen (5 detik) ---------------- */
+/* ---------------- Splash screen (2 detik) ---------------- */
 const SPLASH_DURATION = 2000;
 const splash = document.getElementById("splash");
 const splashSlot = document.getElementById("splash-indicator");
