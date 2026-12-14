@@ -167,6 +167,9 @@ a { color: inherit; }
   outline: 3px solid var(--md-sys-color-primary);
   outline-offset: 2px;
 }
+.btn--filled:focus-visible {
+  outline-color: var(--md-sys-color-on-surface);
+}
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -457,6 +460,10 @@ m-icon-button:hover { color: var(--md-sys-color-on-surface); }
 }
 .scrim.is-open { opacity: 0.42; pointer-events: auto; }
 
+/* Halaman tidak ikut ter-scroll saat drawer terbuka */
+html.is-drawer-open,
+html.is-drawer-open body { overflow: hidden; }
+
 .drawer {
   position: fixed;
   inset: 0 auto 0 0;
@@ -530,7 +537,118 @@ main { display: block; }
   padding-inline: var(--gutter);
 }
 
-.section { padding-block: clamp(56px, 8vw, 104px); }
+.section { padding-block: clamp(24px, 3vw, 36px); }
+
+/* Ambient section shapes — restrained echoes of the hero motif */
+.section {
+  position: relative;
+  isolation: isolate;
+}
+
+.section__shapes {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.section__shape {
+  position: absolute;
+  display: block;
+  opacity: 0.34;
+}
+
+[data-theme="dark"] .section__shape { opacity: 0.46; }
+
+.section__shape--squircle {
+  aspect-ratio: 1;
+  border-radius: 46% 54% 42% 58% / 56% 44% 56% 44%;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--md-sys-color-primary-container) 84%, transparent),
+    color-mix(in srgb, var(--md-sys-color-secondary-container) 58%, transparent) 56%,
+    color-mix(in srgb, var(--md-sys-color-tertiary-container) 72%, transparent)
+  );
+}
+
+.section__shape--flower {
+  aspect-ratio: 1;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--md-sys-color-tertiary-container) 82%, transparent),
+    color-mix(in srgb, var(--md-sys-color-secondary-container) 70%, transparent)
+  );
+  -webkit-mask-image:
+    radial-gradient(circle at 50% 28%, #000 27%, transparent 28%),
+    radial-gradient(circle at 72% 50%, #000 27%, transparent 28%),
+    radial-gradient(circle at 50% 72%, #000 27%, transparent 28%),
+    radial-gradient(circle at 28% 50%, #000 27%, transparent 28%);
+  mask-image:
+    radial-gradient(circle at 50% 28%, #000 27%, transparent 28%),
+    radial-gradient(circle at 72% 50%, #000 27%, transparent 28%),
+    radial-gradient(circle at 50% 72%, #000 27%, transparent 28%),
+    radial-gradient(circle at 28% 50%, #000 27%, transparent 28%);
+}
+
+.section__shape--pill {
+  aspect-ratio: 2.6;
+  border-radius: var(--shape-full);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--md-sys-color-secondary-container) 82%, transparent),
+    color-mix(in srgb, var(--md-sys-color-tertiary-container) 74%, transparent)
+  );
+}
+
+.section__shape--ring {
+  aspect-ratio: 1;
+  border: 2px dashed color-mix(in srgb, var(--md-sys-color-primary) 44%, transparent);
+  border-radius: 50%;
+}
+
+#tentang .section__shape--squircle {
+  top: 9%;
+  right: -5%;
+  width: clamp(170px, 23vw, 340px);
+  transform: rotate(-16deg);
+}
+#tentang .section__shape--ring {
+  left: 3%;
+  bottom: 8%;
+  width: clamp(80px, 9vw, 140px);
+}
+
+#karya .section__shape--flower {
+  top: 16%;
+  left: -6%;
+  width: clamp(150px, 19vw, 280px);
+  transform: rotate(12deg);
+}
+#karya .section__shape--pill {
+  right: 3%;
+  bottom: 8%;
+  width: clamp(100px, 11vw, 160px);
+  transform: rotate(-24deg);
+  opacity: 0.4;
+}
+
+#pengalaman .section__shape--squircle {
+  top: 10%;
+  right: -6%;
+  width: clamp(150px, 18vw, 280px);
+  transform: rotate(18deg);
+  border-radius: 54% 46% 58% 42% / 46% 58% 42% 54%;
+}
+#pengalaman .section__shape--ring {
+  left: 5%;
+  bottom: 12%;
+  width: clamp(90px, 10vw, 155px);
+}
 
 .section__head { margin-bottom: clamp(28px, 4vw, 48px); }
 .section__head--row {
@@ -604,18 +722,111 @@ main { display: block; }
   pointer-events: none;
 }
 
-.hero__glow {
+/* Full-bleed backdrop: warm wash + expressive M3 shapes */
+.hero__glow,
+.hero__shapes {
   position: absolute;
-  inset: 0;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
+}
+
+.hero__glow {
   background:
-    radial-gradient(46% 42% at 78% 22%, color-mix(in srgb, var(--md-sys-color-primary-container) 78%, transparent) 0%, transparent 70%),
-    radial-gradient(38% 34% at 12% 4%, color-mix(in srgb, var(--md-sys-color-tertiary-container) 62%, transparent) 0%, transparent 72%),
-    radial-gradient(52% 40% at 58% 102%, color-mix(in srgb, var(--md-sys-color-secondary-container) 55%, transparent) 0%, transparent 74%);
-  opacity: 1;
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--md-sys-color-primary-container) 34%, transparent) 0%,
+      transparent 62%),
+    radial-gradient(48% 44% at 74% 18%, color-mix(in srgb, var(--md-sys-color-primary-container) 82%, transparent) 0%, transparent 72%),
+    radial-gradient(40% 36% at 10% 2%, color-mix(in srgb, var(--md-sys-color-tertiary-container) 68%, transparent) 0%, transparent 74%),
+    radial-gradient(54% 42% at 52% 106%, color-mix(in srgb, var(--md-sys-color-secondary-container) 62%, transparent) 0%, transparent 76%);
 }
 [data-theme="dark"] .hero__glow { opacity: 0.5; }
+
+.hero__shapes {
+  overflow: hidden;
+}
+[data-theme="dark"] .hero__shapes { opacity: 0.55; }
+
+.hero__shape {
+  position: absolute;
+  display: block;
+  will-change: transform;
+  transform: rotate(var(--rot, 0deg));
+  animation: shape-drift 24s var(--ease-standard) infinite alternate;
+}
+
+@keyframes shape-drift {
+  from { transform: rotate(var(--rot, 0deg)) translate3d(0, 0, 0); }
+  to { transform: rotate(calc(var(--rot, 0deg) + 4deg)) translate3d(0, -16px, 0); }
+}
+
+/* Squircle — rounded square from the expressive shape scale */
+.hero__shape--squircle {
+  --rot: -14deg;
+  top: 4%;
+  right: 2.5%;
+  width: clamp(220px, 24vw, 380px);
+  aspect-ratio: 1;
+  border-radius: 42% 58% 45% 55% / 52% 42% 58% 48%;
+  background: linear-gradient(150deg,
+    color-mix(in srgb, var(--md-sys-color-primary-container) 90%, transparent),
+    color-mix(in srgb, var(--md-sys-color-tertiary-container) 72%, transparent));
+  opacity: 0.55;
+}
+
+/* Clover/flower — four-petal expressive motif */
+.hero__shape--flower {
+  --rot: 10deg;
+  bottom: 5%;
+  left: -1%;
+  width: clamp(150px, 16vw, 240px);
+  aspect-ratio: 1;
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--md-sys-color-tertiary-container) 92%, transparent),
+    color-mix(in srgb, var(--md-sys-color-secondary-container) 78%, transparent));
+  -webkit-mask-image:
+    radial-gradient(circle at 50% 28%, #000 27%, transparent 28%),
+    radial-gradient(circle at 72% 50%, #000 27%, transparent 28%),
+    radial-gradient(circle at 50% 72%, #000 27%, transparent 28%),
+    radial-gradient(circle at 28% 50%, #000 27%, transparent 28%);
+  mask-image:
+    radial-gradient(circle at 50% 28%, #000 27%, transparent 28%),
+    radial-gradient(circle at 72% 50%, #000 27%, transparent 28%),
+    radial-gradient(circle at 50% 72%, #000 27%, transparent 28%),
+    radial-gradient(circle at 28% 50%, #000 27%, transparent 28%);
+  opacity: 0.6;
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+}
+
+/* Pill accent */
+.hero__shape--pill {
+  --rot: -26deg;
+  bottom: 26%;
+  left: 3%;
+  width: clamp(84px, 9vw, 132px);
+  aspect-ratio: 2.6;
+  border-radius: var(--shape-full);
+  background: color-mix(in srgb, var(--md-sys-color-secondary-container) 85%, transparent);
+  opacity: 0.65;
+  animation-duration: 22s;
+}
+
+/* Dashed ring accent */
+.hero__shape--ring {
+  --rot: -8deg;
+  right: 30%;
+  bottom: 9%;
+  width: clamp(90px, 9vw, 140px);
+  aspect-ratio: 1;
+  border: 2px dashed color-mix(in srgb, var(--md-sys-color-primary) 48%, transparent);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation-duration: 34s;
+}
 
 .hero__inner {
   position: relative;
@@ -1390,9 +1601,13 @@ html:not(.is-loading) .hero__visual { animation-delay: 280ms; }
    ========================================================================= */
 
 @media (max-width: 1000px) {
-  .hero__inner { grid-template-columns: 1fr; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
   .hero__visual { max-width: 460px; width: 100%; margin: 12px auto 0; }
   .hero::before { display: none; }
+  .hero__shape--pill,
+  .hero__shape--ring { display: none; }
+  .hero__shape--squircle { top: 1%; right: -6%; opacity: 0.45; }
+  .hero__shape--flower { left: -8%; bottom: 2%; opacity: 0.5; }
   .about { grid-template-columns: 1fr; }
   .app-bar__nav { display: none; }
   .drawer-toggle { display: inline-flex; }
@@ -1400,6 +1615,18 @@ html:not(.is-loading) .hero__visual { animation-delay: 280ms; }
 }
 
 @media (max-width: 720px) {
+  .hero__shapes { display: none; }
+  .section__shape:nth-child(2) { display: none; }
+  .section__shape { opacity: 0.25; }
+  [data-theme="dark"] .section__shape { opacity: 0.38; }
+  #tentang .section__shape--squircle,
+  #pengalaman .section__shape--squircle,
+  #karya .section__shape--flower {
+    width: clamp(130px, 38vw, 190px);
+  }
+  #tentang .section__shape--squircle { top: 4%; right: -14%; }
+  #karya .section__shape--flower { top: 8%; left: -14%; }
+  #pengalaman .section__shape--squircle { top: 5%; right: -14%; }
   .brand__text small { display: none; }
   .projects { grid-template-columns: 1fr; }
   .project--wide { grid-column: auto; }

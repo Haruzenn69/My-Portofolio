@@ -119,13 +119,35 @@ function setDrawer(open) {
   scrim.classList.toggle("is-open", open);
   drawer.setAttribute("aria-hidden", String(!open));
   openBtn?.setAttribute("aria-expanded", String(open));
+  root.classList.toggle("is-drawer-open", open);
   if (open) {
     lastFocused = document.activeElement;
     focusControl(closeBtn);
-  } else if (lastFocused) {
-    lastFocused.focus();
+  } else {
+    const restore = lastFocused && document.contains(lastFocused) ? lastFocused : openBtn;
+    focusControl(restore);
+    lastFocused = null;
   }
 }
+
+/* Focus stays inside the open drawer, including controls inside shadow roots. */
+const deepActive = () => {
+  let el = document.activeElement;
+  while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+  return el;
+};
+
+const drawerFocusables = () => {
+  if (!drawer) return [];
+  const items = Array.from(
+    drawer.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])')
+  );
+  if (closeBtn && !items.includes(closeBtn)) items.unshift(closeBtn);
+  return items.filter((el) => el.getClientRects().length > 0);
+};
+
+const ownsFocus = (el, active) =>
+  el === active || el.contains(active) || Boolean(el.shadowRoot?.contains(active));
 
 openBtn?.addEventListener("click", () => setDrawer(true));
 closeBtn?.addEventListener("click", () => setDrawer(false));
@@ -135,7 +157,32 @@ drawer?.querySelectorAll(".drawer-link, .drawer__foot a").forEach((link) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && drawer?.classList.contains("is-open")) setDrawer(false);
+  if (!drawer?.classList.contains("is-open")) return;
+
+  if (event.key === "Escape") {
+    setDrawer(false);
+    return;
+  }
+
+  if (event.key !== "Tab") return;
+
+  const items = drawerFocusables();
+  if (items.length < 2) return;
+
+  const active = deepActive();
+  const index = items.findIndex((el) => ownsFocus(el, active));
+  const last = items.length - 1;
+
+  if (index === -1) {
+    event.preventDefault();
+    focusControl(items[event.shiftKey ? last : 0]);
+  } else if (event.shiftKey && index === 0) {
+    event.preventDefault();
+    focusControl(items[last]);
+  } else if (!event.shiftKey && index === last) {
+    event.preventDefault();
+    focusControl(items[0]);
+  }
 });
 
 window.matchMedia("(min-width: 1001px)").addEventListener("change", (event) => {
