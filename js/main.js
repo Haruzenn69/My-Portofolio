@@ -6,8 +6,10 @@ import "material/elements/css/icon-button";
 import "material/elements/css/fab";
 import "material/elements/css/snackbar";
 import "material/elements/css/carousel.css";
+import "material/elements/css/loading-indicator.css";
 import { defineButton, defineIconButton, defineFab, defineSnackbar } from "material/elements";
 import { createCarousel } from "material/components/carousel";
+import { createLoadingIndicator } from "material/components/loading-indicator";
 import "../css/styles.css";
 
 defineButton();
@@ -150,7 +152,7 @@ function showSnackbar(message) {
 
 /* ---------------- Copy email ---------------- */
 document.getElementById("copy-email")?.addEventListener("click", async () => {
-  const email = "halo@naufaladitya.dev";
+  const email = "mrizqibintangr69@gmail.com";
   try {
     await navigator.clipboard.writeText(email);
     showSnackbar(`Alamat email disalin: ${email}`);
@@ -202,6 +204,17 @@ if ("IntersectionObserver" in window && sections.length) {
   sections.forEach((section) => navObserver.observe(section));
 }
 
+/* ---------------- Bounce untuk setiap item di tiap section ---------------- */
+const itemScopes = document.querySelectorAll(
+  ".section__head, .about__text, .about__grid, .timeline, .contact-card"
+);
+itemScopes.forEach((scope) => {
+  [...scope.children].forEach((item) => {
+    if (item.hasAttribute("aria-hidden")) return;
+    item.classList.add("reveal");
+  });
+});
+
 /* ---------------- Project carousel (material engine) ---------------- */
 const projectsGrid = document.getElementById("projects");
 const projectsControls = document.getElementById("projects-controls");
@@ -248,6 +261,55 @@ if (projectsGrid && projectsControls) {
   }
 }
 
+/* ---------------- Reveal bounce on scroll ---------------- */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      revealObserver.unobserve(entry.target);
+    });
+  },
+  { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+);
+
+document.documentElement.classList.add("reveal-ready");
+document.querySelectorAll(".reveal").forEach((el) => {
+  const siblings = el.parentElement ? [...el.parentElement.children] : [];
+  const index = Math.max(0, siblings.indexOf(el));
+  el.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 70}ms`);
+  revealObserver.observe(el);
+});
+
 /* ---------------- Footer year ---------------- */
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
+
+/* ---------------- Splash screen (5 detik) ---------------- */
+const SPLASH_DURATION = 2000;
+const splash = document.getElementById("splash");
+const splashSlot = document.getElementById("splash-indicator");
+
+if (splash) {
+  if (splashSlot) {
+    try {
+      const indicator = createLoadingIndicator({
+        contained: true,
+        size: 64,
+        ariaLabel: "Memuat portofolio",
+      });
+      splashSlot.appendChild(indicator.element);
+    } catch (error) {
+      console.error("Loading indicator gagal dimuat:", error);
+    }
+  }
+
+  const showPage = () => {
+    splash.classList.add("is-done");
+    document.documentElement.classList.remove("is-loading");
+    // Panel splash meluncur ke atas (680ms); buang setelah selesai.
+    window.setTimeout(() => splash.remove(), 760);
+  };
+
+  window.setTimeout(showPage, SPLASH_DURATION);
+}

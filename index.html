@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Naufal Aditya — Product Designer & Frontend Engineer</title>
-  <meta name="description" content="Portofolio Naufal Aditya, product designer dan frontend engineer yang membangun produk digital dengan Material 3." />
+  <title>Muhammad Rizqi Bintang Ramadhan — Fullstack Developer</title>
+  <meta name="description" content="Portofolio Muhammad Rizqi Bintang Ramadhan, fullstack developer yang membangun produk digital dari desain antarmuka sampai backend dan database." />
   <meta name="theme-color" content="#FFF8F6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1A110F" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" />
   <script>
+    // Kunci scroll selama splash screen tampil.
+    document.documentElement.classList.add("is-loading");
     // Set tema sebelum paint agar tidak berkedip saat mode gelap.
     try {
       var t = localStorage.getItem("portfolio-theme");
@@ -21,6 +23,11 @@
   </script>
 </head>
 <body>
+  <!-- Splash screen -->
+  <div class="splash" id="splash" role="status" aria-label="Memuat portofolio">
+    <div class="splash__indicator" id="splash-indicator"></div>
+  </div>
+
   <!-- Icon sprite -->
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></symbol>
@@ -40,11 +47,11 @@
   <!-- Top app bar -->
   <header class="app-bar" id="top">
     <div class="app-bar__inner">
-      <a class="brand" href="#top" aria-label="Beranda Naufal Aditya">
-        <span class="brand__mark" aria-hidden="true">NA</span>
+      <a class="brand" href="#top" aria-label="Beranda Muhammad Rizqi Bintang Ramadhan">
+        <span class="brand__mark" aria-hidden="true">MR</span>
         <span class="brand__text">
-          <strong>Naufal Aditya</strong>
-          <small>Designer &amp; Engineer</small>
+          <strong>Muhammad Rizqi Bintang Ramadhan</strong>
+          <small>Fullstack Developer</small>
         </span>
       </a>
 
@@ -57,7 +64,7 @@
 
       <div class="app-bar__actions">
         <m-icon-button id="theme-toggle" aria-label="Ganti tema gelap"></m-icon-button>
-        <a class="btn btn--filled btn--compact ripple" href="mailto:halo@naufaladitya.dev">
+        <a class="btn btn--filled btn--compact ripple" href="mailto:mrizqibintangr69@gmail.com">
           Hubungi saya
         </a>
         <m-icon-button class="drawer-toggle" id="drawer-open" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"></m-icon-button>
@@ -69,7 +76,7 @@
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer" aria-label="Menu navigasi" aria-hidden="true">
     <div class="drawer__head">
-      <span class="brand__mark" aria-hidden="true">NA</span>
+      <span class="brand__mark" aria-hidden="true">MR</span>
       <m-icon-button id="drawer-close" aria-label="Tutup menu"></m-icon-button>
     </div>
     <nav class="drawer__nav" aria-label="Navigasi seluler">
@@ -80,7 +87,7 @@
     </nav>
     <div class="drawer__foot">
       <p class="drawer__label">Terbuka untuk proyek baru</p>
-      <a class="btn btn--tonal ripple" href="mailto:halo@naufaladitya.dev">Kirim email</a>
+      <a class="btn btn--tonal ripple" href="mailto:mrizqibintangr69@gmail.com">Kirim email</a>
     </div>
   </aside>
 
@@ -95,13 +102,10 @@
             Tersedia untuk proyek Q1 2027
           </span>
           <h1 id="hero-title">
-            Antarmuka yang <span class="u-accent">tenang</span>, produk yang terasa <span class="u-accent">jelas</span>.
+            Code the <span class="u-accent">logic</span> Craft the <span class="u-accent">interface</span>
           </h1>
           <p class="hero__lead">
-            Saya Naufal, product designer sekaligus frontend engineer di Jakarta.
-            Enam tahun terakhir saya membantu tim mengubah alur kerja yang rumit
-            menjadi produk digital yang rapi — dirancang dengan Material 3,
-            dibangun dengan HTML, CSS, dan React.
+            Saya Rizqi, Fullstack Developer yang membangun produk digital dari desain antarmuka sampai backend dan database.
           </p>
           <div class="hero__actions">
             <a class="btn btn--filled ripple" href="#karya">
@@ -127,37 +131,29 @@
         </div>
 
         <div class="hero__visual">
-          <div class="profile-card">
-            <div class="profile-card__top">
-              <span class="avatar" aria-hidden="true">NA</span>
-              <div>
-                <p class="profile-card__name">Naufal Aditya</p>
-                <p class="profile-card__role">Product Designer · Frontend</p>
-              </div>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="code-card__file">profile.json</p>
             </div>
-            <div class="profile-card__body">
-              <p class="profile-card__label">Fokus saat ini</p>
-              <p class="profile-card__text">Design system untuk produk logistik &amp; fintech.</p>
-              <div class="chip-row">
-                <span class="chip chip--sm">Material 3</span>
-                <span class="chip chip--sm">Design tokens</span>
-                <span class="chip chip--sm">Accessibility</span>
-              </div>
-            </div>
-            <div class="profile-card__foot">
-              <span class="dot-label"><span class="dot" aria-hidden="true"></span>Jakarta, Indonesia</span>
-              <a class="text-btn ripple" href="mailto:halo@naufaladitya.dev">halo@naufaladitya.dev</a>
+            <div class="code-card__code">
+              <span class="code-card__line"><span class="tok-punc">{</span></span>
+              <span class="code-card__line code-card__line--in"><span class="tok-key">"name"</span><span class="tok-punc">: </span><span class="tok-str">"Muhammad Rizqi Bintang Ramadhan"</span><span class="tok-punc">,</span></span>
+              <span class="code-card__line code-card__line--in"><span class="tok-key">"role"</span><span class="tok-punc">: </span><span class="tok-str">"Developer"</span><span class="tok-punc">,</span></span>
+              <span class="code-card__line code-card__line--in"><span class="tok-key">"email"</span><span class="tok-punc">: </span><a class="tok-str" href="mailto:mrizqibintangr69@gmail.com">"mrizqibintangr69@gmail.com"</a><span class="tok-punc">,</span></span>
+              <span class="code-card__line code-card__line--in"><span class="tok-key">"focus"</span><span class="tok-punc">: </span><span class="tok-str">"Fullstack Developer"</span><span class="tok-punc">,</span></span>
+              <span class="code-card__line code-card__line--in"><span class="tok-key">"stack"</span><span class="tok-punc">: [</span><span class="tok-str">"Laravel"</span><span class="tok-punc">, </span><span class="tok-str">"Flutter"</span><span class="tok-punc">, </span><span class="tok-str">"MariaDB"</span><span class="tok-punc">]</span></span>
+              <span class="code-card__line code-card__line--in"><span class="tok-key">"loc"</span><span class="tok-punc">: </span><span class="tok-str">"Bandung, Indonesia"</span></span>
+              <span class="code-card__line"><span class="tok-punc">}</span></span>
             </div>
           </div>
-          <div class="badge badge--a">Material 3</div>
-          <div class="badge badge--b">WCAG AA</div>
         </div>
       </div>
     </section>
 
     <!-- Tentang -->
     <section class="section" id="tentang" aria-labelledby="tentang-title">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">01 — Tentang</p>
         <h2 id="tentang-title">Desain dan kode, satu alur kerja.</h2>
       </div>
@@ -192,21 +188,21 @@
             </div>
           </article>
           <article class="surface-card reveal">
-            <h3>Frontend</h3>
+            <h3>Frontend &amp; Mobile</h3>
             <div class="chip-row">
               <span class="chip">HTML &amp; CSS</span>
-              <span class="chip">TypeScript</span>
+              <span class="chip">JavaScript</span>
               <span class="chip">React</span>
               <span class="chip">Flutter</span>
             </div>
           </article>
           <article class="surface-card reveal">
-            <h3>Kolaborasi</h3>
+            <h3>Backend &amp; Database</h3>
             <div class="chip-row">
-              <span class="chip">Storybook</span>
-              <span class="chip">Git</span>
-              <span class="chip">Riset pengguna</span>
-              <span class="chip">Fasilitasi</span>
+              <span class="chip">Laravel</span>
+              <span class="chip">PHP</span>
+              <span class="chip">Python</span>
+              <span class="chip">MariaDB / MySQL</span>
             </div>
           </article>
         </div>
@@ -215,7 +211,7 @@
 
     <!-- Karya -->
     <section class="section" id="karya" aria-labelledby="karya-title">
-      <div class="section__head section__head--row reveal">
+      <div class="section__head section__head--row">
         <div>
           <p class="eyebrow">02 — Karya</p>
           <h2 id="karya-title">Proyek pilihan.</h2>
@@ -325,19 +321,20 @@
 
     <!-- Pengalaman -->
     <section class="section" id="pengalaman" aria-labelledby="pengalaman-title">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">03 — Pengalaman</p>
         <h2 id="pengalaman-title">Jejak kerja.</h2>
       </div>
       <ol class="timeline">
         <li class="timeline__item reveal">
-          <div class="timeline__when"><span>2023 — sekarang</span><small>Jakarta</small></div>
+          <div class="timeline__when"><span>2023 — sekarang</span><small>Bandung</small></div>
           <div class="timeline__what">
-            <h3>Senior Product Designer</h3>
+            <h3>Fullstack Developer</h3>
             <p class="timeline__org">Linimasa Logistik</p>
             <p>
-              Memimpin desain platform operasional dan membangun Tera, design
-              system lintas produk. Mengoordinasikan 3 designer dan 6 engineer.
+              Membangun platform operasional dari backend Laravel dan database
+              MySQL sampai antarmuka React, sekaligus memimpin Tera, design
+              system lintas produk.
             </p>
           </div>
         </li>
@@ -368,7 +365,7 @@
 
     <!-- Kontak -->
     <section class="section section--contact" id="kontak" aria-labelledby="kontak-title">
-      <div class="contact-card reveal">
+      <div class="contact-card">
         <p class="eyebrow">04 — Kontak</p>
         <h2 id="kontak-title">Punya proyek yang butuh rapi dari desain sampai rilis?</h2>
         <p class="contact-card__lead">
@@ -376,7 +373,7 @@
           saya balas dalam dua hari kerja.
         </p>
         <div class="contact-card__actions">
-          <a class="btn btn--filled ripple" href="mailto:halo@naufaladitya.dev">
+          <a class="btn btn--filled ripple" href="mailto:mrizqibintangr69@gmail.com">
             <svg class="icon btn__icon" aria-hidden="true"><use href="#i-mail" /></svg>
             Kirim email
           </a>
@@ -397,8 +394,8 @@
   <footer class="footer">
     <div class="footer__inner">
       <div class="footer__brand">
-        <span class="brand__mark brand__mark--sm" aria-hidden="true">NA</span>
-        <p>© <span id="year">2026</span> Naufal Aditya. Dibangun dengan Material 3.</p>
+        <span class="brand__mark brand__mark--sm" aria-hidden="true">MR</span>
+        <p>© <span id="year">2026</span> Muhammad Rizqi Bintang Ramadhan. Dibangun dengan Material 3.</p>
       </div>
       <a class="text-btn ripple" href="#top">Kembali ke atas</a>
     </div>
