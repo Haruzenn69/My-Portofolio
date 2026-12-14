@@ -1,0 +1,18 @@
+{
+  "name": "portofolio-material-3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portofolio dengan Material Design 3 Expressive (package material, md3.io)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "material": "^3.18.6"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
