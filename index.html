@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script>
     // Set tema sebelum paint agar tidak berkedip saat mode gelap.
     try {
@@ -155,28 +155,6 @@
       </div>
     </section>
 
-    <!-- Expressive type ticker -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <div class="ticker__group">
-          <span>Design systems</span><span class="ticker__dot"></span>
-          <em>Frontend</em><span class="ticker__dot"></span>
-          <span>Motion</span><span class="ticker__dot"></span>
-          <em>Aksesibilitas</em><span class="ticker__dot"></span>
-          <span>Material 3</span><span class="ticker__dot"></span>
-          <em>Product design</em><span class="ticker__dot"></span>
-        </div>
-        <div class="ticker__group">
-          <span>Design systems</span><span class="ticker__dot"></span>
-          <em>Frontend</em><span class="ticker__dot"></span>
-          <span>Motion</span><span class="ticker__dot"></span>
-          <em>Aksesibilitas</em><span class="ticker__dot"></span>
-          <span>Material 3</span><span class="ticker__dot"></span>
-          <em>Product design</em><span class="ticker__dot"></span>
-        </div>
-      </div>
-    </div>
-
     <!-- Tentang -->
     <section class="section" id="tentang" aria-labelledby="tentang-title">
       <div class="section__head reveal">
@@ -245,7 +223,7 @@
         <p class="section__note">Empat studi kasus, dari riset hingga rilis.</p>
       </div>
 
-      <div class="projects">
+      <div class="projects" id="projects">
         <article class="project project--wide ripple reveal" style="--tint: var(--md-sys-color-primary-container); --on-tint: var(--md-sys-color-on-primary-container)">
           <div class="project__cover" aria-hidden="true" data-index="01">
             <span class="project__glyph">R</span>
@@ -332,6 +310,16 @@
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="projects-controls" id="projects-controls" hidden>
+        <p class="projects-count" aria-live="polite">
+          <span id="project-index">01</span> / <span id="project-total">04</span>
+        </p>
+        <div class="projects-nav">
+          <m-icon-button id="projects-prev" aria-label="Proyek sebelumnya"></m-icon-button>
+          <m-icon-button id="projects-next" aria-label="Proyek berikutnya"></m-icon-button>
+        </div>
       </div>
     </section>
 

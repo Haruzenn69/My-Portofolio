@@ -62,7 +62,7 @@
   --dur-long: 560ms;
 
   /* Type */
-  --font-sans: "Roboto Flex", "Roboto", system-ui, "Segoe UI", sans-serif;
+  --font-sans: "Google Sans", "Roboto", system-ui, "Segoe UI", sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", monospace;
 
   --page-max: 1160px;
@@ -122,9 +122,10 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   font-size: 1rem;
   line-height: 1.62;
-  font-weight: 390;
+  font-weight: 400;
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-background);
   transition: background var(--dur-medium) var(--ease-standard),
@@ -134,18 +135,16 @@ body {
 
 h1, h2, h3 {
   margin: 0;
-  font-weight: 560;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.85rem, 7.4vw, 5.4rem);
-  font-weight: 600;
-  line-height: 0.96;
-  letter-spacing: -0.045em;
-  font-variation-settings: "opsz" 144;
+  font-size: clamp(2.6rem, 6.6vw, 4.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 h2 {
   font-size: clamp(2rem, 4.6vw, 3.4rem);
@@ -567,7 +566,7 @@ main { display: block; }
 
 .u-accent {
   color: var(--md-sys-color-primary);
-  font-variation-settings: "wght" 650;
+  font-weight: 500;
   background-image: linear-gradient(
     color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent),
     color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent)
@@ -654,7 +653,11 @@ main { display: block; }
   50% { box-shadow: 0 0 0 7px color-mix(in srgb, #2e7d4f 6%, transparent); }
 }
 
-.hero h1 { margin-bottom: 22px; max-width: 17ch; }
+.hero h1 {
+  margin-bottom: 22px;
+  max-width: 17ch;
+  font-weight: 500;
+}
 
 .hero__lead {
   max-width: 52ch;
@@ -818,51 +821,6 @@ main { display: block; }
   50% { translate: 0 -8px; }
 }
 
-/* Expressive type ticker */
-.ticker {
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  margin-block: 0 clamp(28px, 4vw, 52px);
-  border-block: 1px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  transform: rotate(-0.9deg) scale(1.02);
-}
-.ticker__track {
-  display: flex;
-  width: max-content;
-  padding-block: 14px;
-  animation: ticker 42s linear infinite;
-}
-.ticker:hover .ticker__track { animation-play-state: paused; }
-.ticker__group {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  padding-inline: 15px;
-  font-size: clamp(1.2rem, 2.5vw, 1.9rem);
-  font-weight: 580;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-.ticker__group em {
-  font-style: normal;
-  color: transparent;
-  -webkit-text-stroke: 1px currentColor;
-}
-.ticker__dot {
-  width: 0.32em;
-  height: 0.32em;
-  flex: none;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.5;
-}
-@keyframes ticker {
-  to { transform: translateX(-50%); }
-}
-
 /* =========================================================================
    About
    ========================================================================= */
@@ -987,7 +945,7 @@ main { display: block; }
 }
 .project__glyph {
   font-size: clamp(4rem, 8vw, 6rem);
-  font-weight: 620;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.06em;
   opacity: 0.92;
@@ -1025,6 +983,81 @@ main { display: block; }
   color: var(--md-sys-color-on-surface-variant);
 }
 .project .chip-row { margin-top: 4px; }
+
+/* Project carousel (material `m-carousel` engine) */
+.projects-carousel {
+  height: clamp(520px, 46vw, 580px);
+}
+.projects-carousel .mtrl-carousel__item {
+  container-type: inline-size;
+}
+@container (max-width: 260px) {
+  .projects-carousel .project__body,
+  .projects-carousel .project__tag {
+    display: none;
+  }
+  .projects-carousel .project__cover {
+    flex: 1;
+    padding: 16px;
+  }
+  .projects-carousel .project__glyph {
+    font-size: 2.6rem;
+  }
+}
+.projects-carousel .mtrl-carousel__item:hover::before,
+.projects-carousel .mtrl-carousel__item:focus-visible::before,
+.projects-carousel .mtrl-carousel__item:active::before {
+  content: none;
+}
+.projects-carousel .project {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--shape-3xl);
+  transform: none;
+  user-select: text;
+}
+.projects-carousel .project:hover {
+  transform: none;
+  border-radius: var(--shape-3xl);
+  box-shadow: none;
+}
+.projects-carousel .project__cover {
+  flex: 0 0 38%;
+  min-height: 0;
+}
+.projects-carousel .project__body {
+  flex: 1;
+  min-height: 0;
+}
+.projects-carousel .project p {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.projects-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+.projects-controls[hidden] { display: none; }
+.projects-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.projects-count span { color: var(--md-sys-color-primary); }
+.projects-nav { display: flex; gap: 8px; }
+.projects-nav m-icon-button {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--shape-full);
+  background: var(--md-sys-color-surface-container-low);
+}
 
 /* =========================================================================
    Timeline
@@ -1302,7 +1335,6 @@ m-fab#to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
   .hero { padding-top: 116px; }
   .hero__visual::before { inset: 16px -10px -16px 18px; }
   .profile-card { padding: 22px; }
-  .ticker__track { padding-block: 11px; }
   .stats { gap: 20px 28px; }
   .btn { width: 100%; }
   .hero__actions .btn,
@@ -1320,7 +1352,7 @@ m-fab#to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 }
 
 @media print {
-  .app-bar, m-fab, .drawer, .scrim, m-snackbar, .ticker, .contact-card__actions { display: none !important; }
+  .app-bar, m-fab, .drawer, .scrim, m-snackbar, .contact-card__actions { display: none !important; }
   .reveal { animation: none !important; opacity: 1 !important; translate: none !important; }
   body { background: #fff; color: #000; }
 }

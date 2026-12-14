@@ -5,7 +5,9 @@ import "material/elements/css/button";
 import "material/elements/css/icon-button";
 import "material/elements/css/fab";
 import "material/elements/css/snackbar";
+import "material/elements/css/carousel.css";
 import { defineButton, defineIconButton, defineFab, defineSnackbar } from "material/elements";
+import { createCarousel } from "material/components/carousel";
 import "../css/styles.css";
 
 defineButton();
@@ -31,6 +33,8 @@ const icons = {
   close: svg('<path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>'),
   copy: svg('<path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/>'),
   up: svg('<path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8z"/>'),
+  chevronLeft: svg('<path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>'),
+  chevronRight: svg('<path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/>'),
 };
 
 /* ---------------- Theme ---------------- */
@@ -72,6 +76,8 @@ systemDark.addEventListener("change", (event) => {
 document.getElementById("drawer-open")?.setAttribute("icon", icons.menu);
 document.getElementById("drawer-close")?.setAttribute("icon", icons.close);
 document.getElementById("copy-email")?.setAttribute("icon", icons.copy);
+document.getElementById("projects-prev")?.setAttribute("icon", icons.chevronLeft);
+document.getElementById("projects-next")?.setAttribute("icon", icons.chevronRight);
 const fab = document.getElementById("to-top");
 fab?.setAttribute("icon", icons.up);
 
@@ -194,6 +200,52 @@ if ("IntersectionObserver" in window && sections.length) {
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach((section) => navObserver.observe(section));
+}
+
+/* ---------------- Project carousel (material engine) ---------------- */
+const projectsGrid = document.getElementById("projects");
+const projectsControls = document.getElementById("projects-controls");
+
+if (projectsGrid && projectsControls) {
+  const cards = [...projectsGrid.children];
+  if (cards.length) {
+    try {
+      const carousel = createCarousel({
+        variant: "multi-browse",
+        loop: true,
+        itemWidth: 560,
+        gap: 20,
+        padding: 0,
+        cornerRadius: 48,
+        ariaLabel: "Proyek pilihan",
+        class: "projects-carousel",
+        slides: cards.map((card) => ({
+          content: card,
+          title: card.querySelector("h3")?.textContent?.trim() || "Proyek",
+        })),
+      });
+
+      cards.forEach((card) => card.classList.remove("reveal"));
+      projectsGrid.replaceWith(carousel.element);
+
+      const indexLabel = document.getElementById("project-index");
+      const totalLabel = document.getElementById("project-total");
+      if (totalLabel) totalLabel.textContent = String(cards.length).padStart(2, "0");
+
+      const updateCount = (value) => {
+        if (indexLabel) indexLabel.textContent = String(value + 1).padStart(2, "0");
+      };
+      carousel.on("change", (payload) => {
+        updateCount(payload?.value ?? carousel.getCurrentSlide());
+      });
+
+      document.getElementById("projects-prev")?.addEventListener("click", () => carousel.prev());
+      document.getElementById("projects-next")?.addEventListener("click", () => carousel.next());
+      projectsControls.hidden = false;
+    } catch (error) {
+      console.error("Carousel proyek gagal dimuat:", error);
+    }
+  }
 }
 
 /* ---------------- Footer year ---------------- */
